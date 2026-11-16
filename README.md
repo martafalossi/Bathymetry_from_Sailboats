@@ -1,12 +1,12 @@
 # Bathymetric data collection from sailboats
 
 Low-cost, low-maintenance logging of **single-beam echosounder depths** from
-recreational vessels, using a **HALPI 2** marine computer (Hat Labs) and
+recreational vessels, using a **HALPI 2** marine computer from [HatLabs] (https://shop.hatlabs.fi/products/halpi2-computer?srsltid=AYCX9vIif5VeZLNfDqY8qKpz9mVL_2W8TLK8dLQvPkgvq9nKPSRuDmnh) and
 **Signal K**. The system was tested aboard the catamaran **ANNA** during a
 two-week campaign around Sardinia (16–29 May 2026) within the project
 **M.A.R.E. – Marine Adventure for Research and Education**, promoted by
 **Fondazione CVC** (Centro Velico Caprera ETS), with **One Ocean Foundation**
-as scientific partner.
+as scientific partner (link mare).
 
 <p align="center"><img src="docs/images/halpi.jpeg" width="45%" alt="HALPI 2 marine computer"></p>
 
@@ -34,7 +34,7 @@ data makes it a valuable opportunistic source.
 NMEA sensors → HALPI 2 → Signal K → InfluxDB → Python processing → Parquet / NetCDF
 ```
 
-* The echosounder and navigation instruments speak NMEA 2000 / NMEA 0183.
+* The echosounder and navigation instruments communicate through NMEA 2000 / NMEA 0183.
 * **HALPI 2** (running the HALOS marine OS) receives the data through the
   vessel's network (Raymarine SeaTalk backbone + T-connector) and is powered
   from the NMEA bus, so it records only while the instruments are on.
