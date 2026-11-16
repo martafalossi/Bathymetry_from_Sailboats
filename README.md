@@ -6,7 +6,7 @@ recreational vessels, using a **HALPI 2** marine computer from [HatLabs](https:/
 two-week campaign around Sardinia (16–29 May 2026) within the project
 **M.A.R.E. – Marine Adventure for Research and Education**, promoted by
 **Fondazione CVC** (Centro Velico Caprera ETS), with **One Ocean Foundation**
-as scientific partner (link mare).
+as scientific partner [more information here](https://www.1ocean.org/projects/mare).
 
 <p align="center"><img src="docs/images/halpi.jpeg" width="45%" alt="HALPI 2 marine computer"></p>
 
@@ -58,20 +58,18 @@ T-connector, 12 V supply, installation tools.
    the NMEA 2000 backbone (T-connector + SeaTalk interface).
 4. Enable Signal K → InfluxDB (`signalk-to-influxdb2`).
 
-See the [Hat Labs documentation](https://docs.hatlabs.fi/) for step-by-step
-instructions. *(TODO: check/adjust link.)*
+See the [Hat Labs documentation]([https://docs.hatlabs.fi/](https://docs.hatlabs.fi/halpi2/?_gl=1*ntvhfy*_gcl_au*MzU3NTk0MzYyLjE3OTQ4MjQyNTguLS4tLjE3OTQ4MjQyNTcuMTA2ODUxNzEyNC4xNzk0ODI0MjU4LjE3OTQ4MjQyNzg.*_ga*MTc1NjEwNjgwMC4xNzkzODAxNTky*_ga_YR81F6KN5V*czE3OTQ4MjQyNTgkbzEkZzEkdDE3OTQ4MjQyNzgkajQwJGwwJGgw*_ga_57M0CGLBPY*czE3OTQ4MjQyNTckbzEkZzEkdDE3OTQ4MjQyNzgkajM5JGwwJGgw) for step-by-step
+instructions.
 
 ## Repository structure
 
 ```
 ├── scripts/
-│   ├── 01_process_halpi_data.py       # general processing: QC, synchronisation, motion correction
+│   ├── 01_process_halpi_data.py       # general processing:  synchronisation, motion correction
 │   └── 02_interpolate_bathymetry.py   # gridding of transects (TIN, IDW) + EMODnet comparison
 ├── config/transects.yaml              # time windows of the surveyed transects
 ├── data/                              # raw / processed / external (see data/README.md)
 ├── docs/                              # report and figures
-├── notebooks/                         # original exploratory notebook (outputs stripped)
-├── tests/                             # tests on synthetic data
 ├── CITATION.cff
 ├── LICENSE                            # code: MIT
 └── data/LICENSE.md                    # data: CC BY 4.0
@@ -110,21 +108,19 @@ Run `python scripts/<script>.py --help` for all options.
 
 Measurements come from independent instruments and are not synchronised
 (sampling interval ≈ 0.5–3 s; depth ≈ 1.9 s on average, with independent
-dropouts per variable).
+dropouts per variable). Depths measurement are already corrected for trasducer, so it is already the **actual depth**.
 
 1. **Depth QC.** When the sounder's range is exceeded it returns a very large
    value (~4000 m); values above 1000 m are set to NaN. The largest valid depth
    recorded was 87.28 m.
-2. **GPS QC.** Points that jump > 0.1° from the previous valid point are removed,
-   then a regional bounding box (lat 38–42° N, lon 8–10.5° E, i.e. Sardinia) is
-   applied. A speed/distance-based filter is a planned improvement.
+2. **GPS QC.** Points that jump > 0.1° from the previous valid point are removed.
 3. **Segmentation.** The depth record is split wherever consecutive pings are
    more than 5 min apart (instruments switched off). Nothing is interpolated
    across these gaps.
 4. **Synchronisation.** Within each segment, latitude, longitude, pitch and
    roll are interpolated onto the depth ping times with PCHIP (monotone, no
    overshoot, no extrapolation).
-5. **Motion correction.** `depth_corrected = depth · cos(pitch) · cos(roll)`.
+5. **Motion correction.** correct errors coming from boat pitch and roll `depth_corrected = depth · cos(pitch) · cos(roll)`.
 6. **Export.** Only pings with all variables valid are kept and written as CSV
    and NetCDF (xarray; coordinates `time`, `lat`, `lon`).
 
@@ -139,9 +135,7 @@ and for the availability of earlier studies:
 
 * **Putzu Idu**
 * **Porto Pino** (example below)
-* **Buggerru** – sediment accumulation frequently limits port accessibility and
-  dredging is prohibited because of suspected contamination from mining
-  sediments.
+* **Buggerru** – sediment accumulation frequently limits port accessibility could be an intersting case study if frequent monitoring is available -
 
 Different navigation patterns were used on the transects to test which strategy
 works best for opportunistic coastal surveys.
@@ -183,12 +177,9 @@ results.
 
 ## Known limitations
 
-* Depths are **below the transducer**. Transducer immersion / keel offset is not
-  added, so values are not depths below the sea surface.
 * **No tidal correction** and no reference to a vertical datum (EMODnet products
-  use LAT or MSL). The tidal range around Sardinia is small, but it still matters
-  for shallow surveys.
-* Single-beam sounder: no beam-footprint modelling, no sound-velocity-profile
+  use LAT or MSL). However tidal range around Sardinia is small, checked in official documentation at the time of the transects the variability is about  *check!! , not relevant at this level of detail
+* Single-beam sounder:  no sound-velocity-profile
   correction, GPS-antenna-to-transducer offset not applied.
 * Between GPS and depth records a mean timing offset of ≈ 0.24 s was observed;
   position is interpolated at the ping time to compensate.
@@ -201,9 +192,7 @@ results.
 - [ ] Script to export from InfluxDB to Parquet (`00_export_influxdb.py`)
 - [ ] Speed/distance-based GPS outlier filter
 - [ ] Tidal and transducer-offset corrections
-- [ ] True wind speed/direction from apparent wind, speed and heading
 - [ ] Systematic comparison with EMODnet and other bathymetries for all transects
-- [ ] Remote data transmission
 
 ## Citation
 
