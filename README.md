@@ -178,7 +178,7 @@ results.
 ## Known limitations
 
 * **No tidal correction** and no reference to a vertical datum (EMODnet products
-  use LAT or MSL). However tidal range around Sardinia is small, checked in official documentation at the time of the transects the variability is about  *check!! , not relevant at this level of detail
+  use LAT or MSL). However tidal range around Sardinia is small, checked in official documentation at the time of the transects the variability is about  0.1 m , not relevant at this level of detail
 * Single-beam sounder:  no sound-velocity-profile
   correction, GPS-antenna-to-transducer offset not applied.
 * Between GPS and depth records a mean timing offset of ≈ 0.24 s was observed;
