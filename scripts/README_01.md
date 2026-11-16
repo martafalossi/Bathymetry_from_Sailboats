@@ -7,7 +7,7 @@ This script processes data recorded by the HALPI 2 onboard computer and exported
 It combines measurements from the vessel's onboard instruments to produce a cleaned and georeferenced single-beam bathymetric dataset.
 
 The script uses:
-- **Echosounder:** water depth below the transducer.
+- **Echosounder:** measured water depth (already transducer corrected).
 - **GPS:** vessel position (latitude and longitude).
 - **Attitude sensors:** vessel pitch and roll.
 
