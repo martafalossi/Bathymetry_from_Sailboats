@@ -86,13 +86,7 @@ Make sure Python is installed and that the following libraries are available:
 - pyarrow (for reading Parquet files)
 - xarray
 - netCDF4 (for NetCDF export)
-- matplotlib (only needed for the QC figure)
-
-To install the required libraries, open a terminal and run:
-
-```bash
-pip install numpy pandas scipy pyarrow xarray netCDF4 matplotlib
-```
+- matplotlib (only needed for figures)
 
 ## 3. Input data
 
@@ -246,9 +240,9 @@ The script is organised into separate functions, each responsible for one proces
 
 ## 7. Important notes and limitations
 
-- Depth values are referenced to the transducer, not to a common vertical datum.
-- Transducer immersion depth and keel offset are not corrected.
-- Tidal variations are not included.
+- Depth values are referenced to the measured depth, not to a common vertical datum.
+- If using other dataset include transducer offset
+- Tidal variations are not included (only few centimeters in this area).
 - Sound-speed corrections are not applied.
 - Pitch and roll are assumed to be expressed in radians.
 - Interpolation is performed only within the available time range of valid observations for each depth segment.
