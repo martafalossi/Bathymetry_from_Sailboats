@@ -1,0 +1,9 @@
+numpy
+pandas
+pyarrow        # read Parquet exported from InfluxDB
+scipy
+xarray
+netCDF4        # NetCDF input/output
+pyproj         # lon/lat -> UTM
+matplotlib
+pyyaml

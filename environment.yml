@@ -1,0 +1,20 @@
+name: sailboat-bathymetry
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy
+  - pandas
+  - pyarrow
+  - scipy
+  - xarray
+  - netcdf4
+  - pyproj
+  - matplotlib
+  - pyyaml
+  - pytest
+  - jupyterlab      # only needed for the exploratory notebook
+  - cartopy         # only needed for the exploratory notebook
+  - cmocean         # only needed for the exploratory notebook
+  - geopandas       # only needed for the exploratory notebook
+  - contextily      # only needed for the exploratory notebook

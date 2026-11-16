@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+results/
+# large raw exports: publish on Zenodo instead (see data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+# third-party data: never redistributed, download it (see data/README.md)
+data/external/*
+!data/external/.gitkeep
+!data/external/README.md

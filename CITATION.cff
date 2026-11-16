@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Bathymetric data collection from sailboats with a HALPI 2 / Signal K logging system"
+type: software
+authors:
+  - family-names: Falossi
+    given-names: Marta
+    # affiliation: "TODO"
+    # orcid: "https://orcid.org/XXXX-XXXX-XXXX-XXXX"
+date-released: "2026-11-16"   # TODO: update at release
+license: MIT
+repository-code: "https://github.com/YOUR-USER/sailboat-bathymetry"   # TODO
+keywords: [bathymetry, citizen science, single-beam echosounder, Signal K, HALPI, NMEA 2000, Sardinia]
+# doi: "10.5281/zenodo.XXXXXXX"   # TODO after the first Zenodo release
