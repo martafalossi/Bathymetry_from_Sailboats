@@ -1,7 +1,7 @@
 # Bathymetric data collection from sailboats
 
 Low-cost, low-maintenance logging of **single-beam echosounder depths** from
-recreational vessels, using a **HALPI 2** marine computer from [HatLabs] (https://shop.hatlabs.fi/products/halpi2-computer?srsltid=AYCX9vIif5VeZLNfDqY8qKpz9mVL_2W8TLK8dLQvPkgvq9nKPSRuDmnh) and
+recreational vessels, using a **HALPI 2** marine computer from [HatLabs](https://shop.hatlabs.fi/products/halpi2-computer?srsltid=AYCX9vIif5VeZLNfDqY8qKpz9mVL_2W8TLK8dLQvPkgvq9nKPSRuDmnh) and
 **Signal K**. The system was tested aboard the catamaran **ANNA** during a
 two-week campaign around Sardinia (16–29 May 2026) within the project
 **M.A.R.E. – Marine Adventure for Research and Education**, promoted by
