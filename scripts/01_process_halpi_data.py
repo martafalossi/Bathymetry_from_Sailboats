@@ -82,7 +82,7 @@ def clean_depth(depth: pd.DataFrame, invalid_above: float) -> pd.DataFrame:
 
 def clean_coordinate(s: pd.DataFrame, name: str, max_jump: float,
                      vmin: float | None, vmax: float | None) -> pd.DataFrame:
-    """Remove GPS outliers: jump from last valid value, then bounding box."""
+    """Remove GPS outliers: jump from last valid value, then apply bounding box if known."""
     s = s.sort_values("time").reset_index(drop=True)
     v = s["value"].to_numpy(copy=True)
     last_valid = v[0]
@@ -184,7 +184,7 @@ def to_xarray(final: pd.DataFrame):
     ds = xr.Dataset(
         data_vars={
             "depth_original": ("time", final["depth_original"].to_numpy(),
-                               {"units": "m", "long_name": "Depth below transducer (raw)"}),
+                               {"units": "m", "long_name": "Depth (raw)"}),
             "depth_corrected": ("time", final["depth_corrected"].to_numpy(),
                                 {"units": "m",
                                  "long_name": "Depth below transducer corrected for pitch and roll"}),
