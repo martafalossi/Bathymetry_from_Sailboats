@@ -141,7 +141,7 @@ Different navigation patterns were used on the transects to test which strategy
 works best for opportunistic coastal surveys.
 
 <p align="center">
-<img src="docs/images/bathymetry_evolution_week1_2.png" width="70%" alt="Soundings along the whole route"><br>
+<img src="docs/images/bathymetry_ev_week1_2.png" width="70%" alt="Soundings along the whole route"><br>
 <em>All soundings collected 16–29 May 2026.</em>
 </p>
 
