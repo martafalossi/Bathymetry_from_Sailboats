@@ -8,7 +8,6 @@ see what each quality-control step does to your data. For repeatable batch runs 
 |---|---|---|
 | [`01_process_halpi_data.ipynb`](01_process_halpi_data.ipynb) | `01_process_halpi_data.py` | InfluxDB Parquet export → QC → segmentation → synchronisation → pitch/roll correction → CSV + NetCDF |
 | [`02_interpolate_bathymetry.ipynb`](02_interpolate_bathymetry.ipynb) | `02_interpolate_bathymetry.py` | Transect soundings → TIN and IDW surfaces (same mask) → optional comparison with EMODnet at the pings and on the grid |
-| [`Bathymetry_Studies_Def.ipynb`](Bathymetry_Studies_Def.ipynb) | – | Original exploratory notebook, kept **for reference only** (outputs stripped, contains hard-coded paths and some cells that no longer run) |
 
 The function code in notebooks 01 and 02 is copied verbatim from the scripts.
 If you change a function in a script, apply the same change to the notebook (or regenerate it).
