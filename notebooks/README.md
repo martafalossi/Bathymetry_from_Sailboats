@@ -7,10 +7,10 @@ see what each quality-control step does to your data. For repeatable batch runs 
 | Notebook | Script it mirrors | What it does |
 |---|---|---|
 | [`01_process_halpi_data.ipynb`](01_process_halpi_data.ipynb) | `01_process_halpi_data.py` | InfluxDB Parquet export → QC → segmentation → synchronisation → pitch/roll correction → CSV + NetCDF |
-| [`02_interpolate_bathymetry.ipynb`](02_interpolate_bathymetry.ipynb) | `02_interpolate_bathymetry.py` | Transect soundings → TIN / IDW grids + local std → optional EMODnet comparison |
+| [`02_interpolate_bathymetry.ipynb`](02_interpolate_bathymetry.ipynb) | `02_interpolate_bathymetry.py` | Transect soundings → TIN and IDW surfaces (same mask) → optional comparison with EMODnet at the pings and on the grid |
+| [`Bathymetry_Studies_Def.ipynb`](Bathymetry_Studies_Def.ipynb) | – | Original exploratory notebook, kept **for reference only** (outputs stripped, contains hard-coded paths and some cells that no longer run) |
 
-
-The function code in notebooks 01 and 02 is copied from the scripts.
+The function code in notebooks 01 and 02 is copied verbatim from the scripts.
 If you change a function in a script, apply the same change to the notebook (or regenerate it).
 
 ## Workflow
@@ -76,34 +76,49 @@ Output variables: `time` (UTC), `lat`, `lon`, `depth_original`, `depth_corrected
    | `TRANSECT` | name from `config/transects.yaml` (`putzu_idu`, `buggerru`, `buggerru_port`, `porto_pino`) | `porto_pino` |
    | `START`, `END`, `NAME` | explicit **UTC** window, used when `TRANSECT = None` | – |
    | `RESOLUTION` | grid cell size (m) | 20 |
-   | `IDW_K`, `IDW_POWER` | neighbours and exponent of IDW (also `k` of the local std) | 12, 2 |
-   | `MAX_DISTANCE` | mask cells farther than this (m) from any sounding | 50 |
+   | `IDW_K`, `IDW_POWER` | neighbours and exponent of IDW | 12, 2 |
+   | `MAX_DISTANCE` | **same mask for TIN and IDW**: cells farther than this (m) from any sounding are NaN | 50 |
    | `EMODNET_FILE` | EMODnet NetCDF subset; `None` skips the comparison | `None` |
-   | `PLOT_METHOD` | surface used in the four-panel figure (`idw` / `tin`) | `idw` |
+   | `EMODNET_SAMPLING` | how EMODnet is read at pings/grid nodes: `linear` (bilinear) or `nearest` (EMODnet cell value) | `linear` |
+   | `PLOT_METHOD` | survey surface compared with EMODnet on the grid: `idw`, `tin` or `both` | `idw` |
+   | `MAP_MARGIN` | margin (m) around the survey shown in the EMODnet maps | 300 |
 
-2. *Run All Cells*. Results go to `results/<transect>/` (this folder is git-ignored):
+2. *Run All Cells*. Results go to `results/<transect>/` (git-ignored). The four figures are:
 
-   | File | Content |
+   | File | Panels |
    |---|---|
-   | `<name>_interpolation_comparison.png` | TIN vs IDW |
-   | `<name>_grids.nc` | `depth_tin`, `depth_idw`, `local_std` (+ `depth_emodnet`, `difference_survey_minus_emodnet`) on the UTM grid |
-   | `<name>_soundings.csv` | soundings of the transect (+ `emodnet_depth`, `difference` if compared) |
-   | `<name>_four_panel_comparison.png` | EMODnet, survey, difference, local std *(with EMODnet)* |
-   | `<name>_emodnet_statistics.csv`, `<name>_grid_difference_statistics.csv` | bias, MAE, RMSE, std, min, max *(with EMODnet)* |
+   | `<name>_tin_vs_idw.png` | TIN \| IDW |
+   | `<name>_tin_idw_difference.png` | TIN \| IDW \| TIN − IDW |
+   | `<name>_emodnet_map_and_ping_differences.png` *(with EMODnet)* | (1) original EMODnet map + boat trajectory \| (2) measured − EMODnet at every ping |
+   | `<name>_emodnet_vs_survey_<method>.png` *(with EMODnet)* | (1) original EMODnet map \| (2) interpolated survey \| (3) difference at every grid node |
+
+   Other outputs: `<name>_grids.nc` (`depth_tin`, `depth_idw`, `within_max_distance`, `difference_tin_minus_idw`,
+   and with EMODnet `depth_emodnet`, `difference_<method>_minus_emodnet`), `<name>_soundings.csv`,
+   `<name>_soundings_vs_emodnet.csv` (adds `emodnet_depth` and `difference` per ping),
+   `<name>_emodnet_statistics.csv` (point-based) and `<name>_grid_difference_statistics_<method>.csv`.
 
 3. **To compare with EMODnet:** download a NetCDF subset of your area (see
    [`../data/external/README.md`](../data/external/README.md); the file must contain `elevation`,
    `latitude`, `longitude`), save it under `data/external/`, and set `EMODNET_FILE`.
 
 ### Reading the results
-* **TIN** is defined only inside the convex hull of the track and so fills areas that were never surveyed;
-  **IDW** is masked at `MAX_DISTANCE`, so it only shows cells close to the track. Prefer IDW for display.
-* **Local std** is the spread of the nearest soundings. It reflects local variability, **not** a formal
-  interpolation uncertainty.
-* The EMODnet DTM has ~115 m resolution, much coarser than the 20 m grid, and neighbouring grid cells are
-  not independent: rely on the **point-based statistics** rather than the grid-based ones.
-* Differences vs EMODnet also contain the missing tide and transducer-offset corrections and the EMODnet
-  vertical datum (LAT/MSL). They are not pure errors of either dataset.
+* **Sign convention:** every difference is *measured (survey) − EMODnet* (or *TIN − IDW*), with depths positive
+  downwards. **Positive = the survey is deeper.** Colour scales of the difference maps are symmetric around 0 and
+  clipped at the 98th percentile of |difference|, so a few outliers do not wash out the pattern.
+* **TIN vs IDW** (same mask, so the two cover the same cells; TIN can still be NaN near the edge of its convex
+  hull). IDW averages the nearest soundings and is smoother; TIN honours each sounding and interpolates linearly.
+  *TIN − IDW* shows where the method matters (usually between survey lines, and where the depth changes quickly).
+* **EMODnet at the pings** is the cleanest comparison: no interpolation of the survey is involved.
+  A uniform colour = systematic offset (e.g. missing tide/transducer correction, vertical datum);
+  a pattern that follows the survey lines or the depth = something geometric (EMODnet is smoother and coarser than
+  the soundings, ~115 m cells).
+* **EMODnet on the grid** shows *where* the differences are on the map. Neighbouring grid nodes are not independent
+  (they share the same soundings, and EMODnet is coarser than the 20 m grid), so use the point-based statistics
+  to say *how large* the differences are.
+* `EMODNET_SAMPLING = "nearest"` shows the value that EMODnet itself assigns to each cell; `"linear"` smooths
+  between cell centres. Compare both if the result looks suspicious near cell borders.
+* The differences also contain the missing tide and transducer-offset corrections and the EMODnet vertical
+  datum: they are not pure errors of either dataset.
 
 ## Adding a new transect
 Add its UTC time window to [`../config/transects.yaml`](../config/transects.yaml) and use its name in `TRANSECT`
