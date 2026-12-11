@@ -8,9 +8,9 @@ see what each quality-control step does to your data. For repeatable batch runs 
 |---|---|---|
 | [`01_process_halpi_data.ipynb`](01_process_halpi_data.ipynb) | `01_process_halpi_data.py` | InfluxDB Parquet export → QC → segmentation → synchronisation → pitch/roll correction → CSV + NetCDF |
 | [`02_interpolate_bathymetry.ipynb`](02_interpolate_bathymetry.ipynb) | `02_interpolate_bathymetry.py` | Transect soundings → TIN and IDW surfaces (same mask) → optional comparison with EMODnet at the pings and on the grid |
-| [`Bathymetry_Studies_Def.ipynb`](Bathymetry_Studies_Def.ipynb) | – | Original exploratory notebook, kept **for reference only** (outputs stripped, contains hard-coded paths and some cells that no longer run) |
 
-The function code in notebooks 01 and 02 is copied verbatim from the scripts.
+
+The function code in notebooks 01 and 02 is copied  from the scripts.
 If you change a function in a script, apply the same change to the notebook (or regenerate it).
 
 ## Workflow
@@ -117,8 +117,7 @@ python scripts/02_interpolate_bathymetry.py --input data/processed/bathymetry_we
 
 ### Reading the results
 * **Sign convention:** every difference is *measured (survey) − EMODnet* (or *TIN − IDW*), with depths positive
-  downwards. **Positive = the survey is deeper.** Difference maps use a diverging scale centred on 0, symmetric and
-  clipped at the 98th percentile of |difference|, so a few outliers do not wash out the pattern.
+  downwards. **Positive = the survey is deeper.**
 * **TIN vs IDW** (same mask, so the two cover the same cells; TIN can still be NaN near the edge of its convex
   hull, and the difference map is drawn only where both are valid). IDW averages the nearest soundings and is
   smoother; TIN honours each sounding and interpolates linearly. *TIN − IDW* shows where the method matters
@@ -126,17 +125,11 @@ python scripts/02_interpolate_bathymetry.py --input data/processed/bathymetry_we
 * **EMODnet at the pings** is the cleanest comparison: no interpolation of the survey is involved.
   A uniform colour = systematic offset (e.g. missing transducer immersion or tide correction, vertical datum);
   a pattern that follows the survey lines or the depth = something geometric (EMODnet is smoother and coarser than
-  the soundings, ~115 m cells).
-* **Pings without an EMODnet value are excluded** (outside the file, or next to land/no-data cells when
-  `EMODNET_SAMPLING = "linear"`). Compare `n_points` with the number of soundings: if many pings are lost, they are
-  usually the ones closest to the shore, i.e. the shallowest, so the statistics describe only the deeper part of the
-  transect. Try `"nearest"` to recover some of them.
+  the soundings).
 * **EMODnet on the grid** shows *where* the differences are on the map. Neighbouring grid nodes are not independent
   (they share the same soundings, and EMODnet is coarser than the 20 m grid), so use the point-based statistics
   to say *how large* the differences are.
-* The depth is measured **below the transducer**: the transducer immersion is not added, which makes the survey
-  look *shallower* than the true depth (negative bias). Tide and the EMODnet vertical datum add to this, so the
-  differences are not pure errors of either dataset.
+
 
 ## Adding a new transect
 Add its UTC time window to [`../config/transects.yaml`](../config/transects.yaml) and use its name in `TRANSECT`
