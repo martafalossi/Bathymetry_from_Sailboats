@@ -169,7 +169,7 @@ CSV.
 | What | Where | Licence |
 |---|---|---|
 | Source code | `scripts/`, `tests/` | MIT (`LICENSE`) |
-| Data recorded by this project | `data/processed/` (+ raw on Zenodo: *TODO DOI*) | CC BY 4.0 (`data/LICENSE.md`) |
+| Data recorded by this project | `data/processed/` 
 | EMODnet Bathymetry | **not included** – [download here](https://emodnet.ec.europa.eu/en/bathymetry) | [EMODnet terms of use](https://emodnet.ec.europa.eu/en/terms-use-emodnet-online-services-data-and-data-products) |
 
 Please acknowledge EMODnet as required by its terms when using the comparison
@@ -187,12 +187,6 @@ results.
   in UTC.
 * Depth range of the sounder: no valid values beyond ≈ 87 m.
 
-## Roadmap
-
-- [ ] Script to export from InfluxDB to Parquet (`00_export_influxdb.py`)
-- [ ] Speed/distance-based GPS outlier filter
-- [ ] Tidal and transducer-offset corrections
-- [ ] Systematic comparison with EMODnet and other bathymetries for all transects
 
 ## Citation
 
@@ -203,8 +197,6 @@ button automatically.
 
 M.A.R.E. – Marine Adventure for Research and Education, Fondazione CVC
 (Centro Velico Caprera ETS), One Ocean Foundation. Hardware and OS by
-[Hat Labs](https://hatlabs.fi/).
+[HatLabs](https://hatlabs.fi/).
 
-## Contact
 
-Marta Falossi – *TODO: e-mail / affiliation*
